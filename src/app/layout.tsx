@@ -47,6 +47,19 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en" className={nunito.variable}>
       <head>
         <script defer data-site="mom-puffs" src="https://apollo.innovativeonlinesolution.com/a.js"></script>
+        {/* Muninn (self-hosted analytics, src/muninn): an empty script until it's activated in
+            Admin → Analytics, and it skips /admin pages itself. */}
+        <script defer data-site="site" src="/api/muninn/a.js"></script>
+        {/* Google Analytics 4, run alongside Muninn to compare the numbers. */}
+        <script async src="https://www.googletagmanager.com/gtag/js?id=G-RESGJSFCMQ"></script>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-RESGJSFCMQ');`,
+          }}
+        />
       </head>
       <body>
         <SessionProviderWrapper>

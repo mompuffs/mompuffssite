@@ -11,6 +11,7 @@ const NAV_ITEMS = [
   { href: "/admin/shops", label: "Shops", icon: "🏪" },
   { href: "/admin/blog", label: "Blog", icon: "📰" },
   { href: "/admin/directory", label: "Directory", icon: "📍" },
+  { href: "/admin/analytics", label: "Analytics", icon: "📈" },
 ];
 
 function isActive(pathname: string | null, href: string, exact?: boolean) {
